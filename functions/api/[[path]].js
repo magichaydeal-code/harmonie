@@ -19,6 +19,7 @@ async function requestLead(req,env){
  if(req.method!=="POST")return json({error:"Méthode non autorisée"},405);
  const origin=req.headers.get("Origin");if(origin&&new URL(origin).host!==new URL(site(env)).host)return json({error:"Origine non autorisée"},403);
  let body;try{body=await req.json();}catch{return json({error:"Requête invalide"},400);}
+ if(String(body.website||"").trim())return json({ok:true});
  const firstName=String(body.firstName||"").trim().slice(0,80),email=String(body.email||"").trim().toLowerCase();
  if(!firstName||!validEmail(email)||body.consent!==true)return json({error:"Prénom, adresse e-mail valide et consentement requis."},400);
  const ip=req.headers.get("CF-Connecting-IP")||"unknown",bucket=await hash(ip+(env.RATE_LIMIT_SALT||"harmonie-lead-v1")),now=Math.floor(Date.now()/1000),hour=3600;
