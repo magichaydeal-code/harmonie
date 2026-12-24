@@ -41,5 +41,8 @@ La page `/confidentialite.html` explique l'usage des données. Le consentement d
 - Tester un lien expiré, un jeton réutilisé, une adresse invalide et l'accès admin sans token (doit être refusé).
 - Ne pas annoncer le formulaire comme opérationnel tant que les bindings, secrets et PDF ne sont pas configurés.
 
+## Protection complémentaire de l'administration
+Avant d'utiliser la page d'administration en production, créer une application Cloudflare Access (Zero Trust) qui protège au minimum `/admin.html` et `/api/admin/contacts`, avec une règle d'accès limitée aux adresses e-mail explicitement autorisées. Conserver aussi `ADMIN_API_TOKEN` : Access et le jeton API sont deux protections distinctes. Cette règle Access n'est pas créée automatiquement par le dépôt et doit être configurée dans le compte Cloudflare.
+
 ## Administration
-La page `https://harmonie.pages.dev/admin.html` fournit une interface de consultation des contacts. Elle demande le secret `ADMIN_API_TOKEN` à chaque session et ne le conserve pas dans le navigateur. L’API `GET /api/admin/contacts` retourne au plus 500 contacts et des statistiques. Ne jamais publier ce secret dans le dépôt, dans une page HTML ou dans une capture d’écran. Pour un niveau de sécurité renforcé, protéger aussi `/admin.html` par Cloudflare Access.
+La page `https://harmonie.pages.dev/admin.html` fournit une interface de consultation des contacts. Elle demande le secret `ADMIN_API_TOKEN` à chaque session et ne le conserve pas dans le navigateur. L’API `GET /api/admin/contacts` retourne au plus 500 contacts et des statistiques. Ne jamais publier ce secret dans le dépôt, dans une page HTML ou dans une capture d’écran. La page ne constitue pas un système de comptes utilisateurs : elle repose sur une clé API et doit être placée derrière Cloudflare Access avant toute utilisation réelle.
