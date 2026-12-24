@@ -22,9 +22,10 @@ async function requestLead(req,env){
  if(String(body.website||"").trim())return json({ok:true});
  const firstName=String(body.firstName||"").trim().slice(0,80),email=String(body.email||"").trim().toLowerCase();
  if(!firstName||!validEmail(email)||body.consent!==true)return json({error:"Prénom, adresse e-mail valide et consentement requis."},400);
- const ip=req.headers.get("CF-Connecting-IP")||"unknown",bucket=await hash(ip+(env.RATE_LIMIT_SALT||"harmonie-lead-v1")),now=Math.floor(Date.now()/1000),hour=3600;
+ const ip=req.headers.get("CF-Connecting-IP")||"unknown",now=Math.floor(Date.now()/1000),hour=3600,bucket=await hash(ip+(env.RATE_LIMIT_SALT||"harmonie-lead-v1")+":"+Math.floor(now/hour));
  await env.HARMONIE_DB.prepare(`INSERT INTO lead_request_limits(bucket_key,window_start,request_count) VALUES(?,?,1)
  ON CONFLICT(bucket_key) DO UPDATE SET request_count=CASE WHEN window_start<? THEN 1 ELSE request_count+1 END,window_start=CASE WHEN window_start<? THEN excluded.window_start ELSE window_start END`).bind(bucket,now,now-hour,now-hour).run();
+ await env.HARMONIE_DB.prepare("DELETE FROM lead_request_limits WHERE window_start<?").bind(now-86400).run();
  const limit=await env.HARMONIE_DB.prepare("SELECT request_count FROM lead_request_limits WHERE bucket_key=?").bind(bucket).first();
  if(limit&&limit.request_count>5)return json({error:"Trop de demandes depuis cette connexion. Réessayez plus tard."},429);
  const recent=await env.HARMONIE_DB.prepare("SELECT created_at FROM lead_contacts WHERE email=? AND created_at>=datetime('now','-60 seconds')").bind(email).first();
