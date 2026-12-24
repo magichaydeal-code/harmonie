@@ -15,6 +15,7 @@ async function sendMail(env,action,payload){
  const d=await r.json().catch(()=>({}));if(!d.ok)throw new Error(d.error||"Échec de l'envoi Gmail");return d;
 }
 async function requestLead(req,env){
+ if(env.LEAD_MAGNET_ENABLED!=="true")return json({error:"Le livre blanc sera bientôt disponible."},503);
  if(req.method!=="POST")return json({error:"Méthode non autorisée"},405);
  const origin=req.headers.get("Origin");if(origin&&new URL(origin).host!==new URL(site(env)).host)return json({error:"Origine non autorisée"},403);
  let body;try{body=await req.json();}catch{return json({error:"Requête invalide"},400);}
@@ -27,6 +28,7 @@ async function requestLead(req,env){
  if(limit&&limit.request_count>5)return json({error:"Trop de demandes depuis cette connexion. Réessayez plus tard."},429);
  const recent=await env.HARMONIE_DB.prepare("SELECT created_at FROM lead_contacts WHERE email=? AND created_at>=datetime('now','-60 seconds')").bind(email).first();
  if(recent)return json({ok:true});
+ if(!env.LEAD_MAGNET_FILES||!(await env.LEAD_MAGNET_FILES.head("livre-blanc-harmonie.pdf")))return json({error:"Le livre blanc est en cours de préparation."},503);
  const raw=await token(),tokenHash=await hash(raw),expires=now+86400;
  await env.HARMONIE_DB.prepare(`INSERT INTO lead_contacts (id,first_name,email,consent_at,confirmation_token_hash,confirmation_expires_at,created_at,updated_at)
  VALUES (lower(hex(randomblob(16))),?,?,?,?,?,datetime('now'),datetime('now'))
