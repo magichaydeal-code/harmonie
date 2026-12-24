@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fffdf6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="description" content="HARMONIE — L'Art de vivre en harmonie. Un espace de connaissance de soi, de méditation, de maîtrise de soi, de relations, de radiesthésie et d'équilibre de vie.">
 <meta property="og:title" content="HARMONIE — L'Art de vivre en harmonie">
 <meta property="og:description" content="L'être humain est-il réellement maître de lui-même ? Explorez les chemins de la connaissance de soi et de l'harmonie.">
@@ -57,15 +58,82 @@ header{background:#fffdf6f5;border-bottom-color:#e9e6d8;box-shadow:0 5px 22px #3
 .top{background:#dc8069}
 @media(max-width:900px){.navlinks{background:#fffdf6}}
 
+
+/* Reprise fidèle de l'identité visuelle du prototype WebsitePublisher HARMONIE */
+:root{--ink:#35443b;--muted:#64786b;--green:#4d9278;--mint:#eaf5ec;--coral:#f28b70;--sun:#f3d46c;--cream:#fffdf6;--sky:#eaf4f8;--line:#dce9dc;--serif:Fraunces,Georgia,serif;--sans:Nunito,system-ui,sans-serif;--shadow:0 10px 28px #355d4b0a}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--cream);color:var(--ink);font:16px/1.75 Nunito,system-ui,sans-serif}
+header{background:#fffdf6;border-bottom:1px solid #e4eee3;box-shadow:none;backdrop-filter:none}
+.nav{max-width:1200px;padding:16px max(5vw,20px)}
+.brand{display:flex;gap:12px;align-items:center;color:#35443b;letter-spacing:0;text-decoration:none}
+.brand-mark{font-size:38px;color:#e8b94c;line-height:1}
+.brand b{display:block;letter-spacing:3px;font-size:18px}
+.brand small{display:block;font:700 10px Nunito,sans-serif;letter-spacing:1px;color:#6c8274}
+.navlinks{gap:17px}
+.navlinks a{color:#405448;font-size:12px;font-weight:800}
+.navlinks a:hover,.navlinks a:focus{color:#e27e68}
+.menu{background:#eaf5ec;border:1px solid #cfe2d3;padding:9px 12px;border-radius:12px;color:#355d4b}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 82% 22%,#fff0c0 0 8%,transparent 30%),linear-gradient(125deg,#f1f8ec 0%,#fff8e8 53%,#e9f5f5 100%);color:var(--ink);padding:clamp(76px,10vw,130px) 0 100px;min-height:650px;display:flex;align-items:center;text-align:left}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero:before{width:360px;height:360px;border:1px solid #e8c96c88;right:-70px;top:40px;left:auto;box-shadow:0 0 0 30px #f3d46c18,0 0 0 70px #f3d46c10}
+.hero:after{width:190px;height:190px;background:#f28b7018;left:-90px;right:auto;top:auto;bottom:-60px;border:0;box-shadow:none}
+.hero-inner{position:relative;z-index:1;max-width:1160px}
+.eyebrow{text-transform:uppercase;letter-spacing:2.3px;font-size:11px;font-weight:800;color:var(--green)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.08}
+h1{font-size:clamp(54px,8vw,96px);letter-spacing:-2px;max-width:850px;margin:20px 0;color:var(--ink)}
+h1 em{font-style:normal;color:var(--green)}
+.hero p{font-size:clamp(17px,2vw,20px);max-width:650px;color:#53695b;margin:18px 0}
+.actions{justify-content:flex-start;margin-top:30px}
+.btn{min-height:48px;padding:13px 23px;border-radius:30px;background:var(--green);color:white;border:0;font-weight:800;font-size:13px;box-shadow:0 8px 20px #4d927822;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#39775f;filter:none}
+.btn.secondary,.btn.alt{background:#fffdf6;color:var(--green);border:1px solid #bdd8c4;box-shadow:none}
+.btn.light{background:#eaf5ec;color:#46745d;border:1px solid #cfe2d3;box-shadow:none}
+.question-band{background:#fff2cf;padding:66px 0}
+.question-band blockquote{font:500 clamp(36px,5vw,62px)/1.12 Fraunces,Georgia,serif;margin:16px 0;color:#46584b;max-width:970px}
+.question-band p{color:#6a715c;max-width:850px}
+section{padding:clamp(70px,8vw,108px) 0}
+.alt{background:#eff7f0}
+.intro,.lead{font-size:18px;color:var(--muted);max-width:790px}
+h2{font-size:clamp(38px,5vw,60px);margin:12px 0 20px;color:var(--ink)}
+h3{font-size:29px;margin:10px 0;color:var(--ink)}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px;margin-top:34px}
+.card{background:white;border:1px solid var(--line);padding:28px;border-radius:22px;box-shadow:0 10px 28px #355d4b0a;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px #355d4b14}
+.card h3{font-size:29px;color:var(--ink)}
+.card p{font-size:14px;color:var(--muted)}
+.card .number{font:800 12px Nunito,sans-serif;color:#4d9278}
+.tag{border:0;background:#eaf5ec;color:#46745d;padding:7px 13px;font-size:11px;font-weight:800}
+.two{gap:50px}
+.panel{padding:clamp(28px,5vw,52px);border-radius:28px;background:linear-gradient(140deg,#e9f5ec,#fff4d9);border:1px solid #dce9dc;color:#456452}
+.panel h3{font-size:34px;color:#456452}
+.panel p{color:#64786b}
+.quote{font:500 clamp(27px,3.4vw,42px)/1.2 Fraunces,Georgia,serif;color:#456452;border:0;padding:0}
+.tool{background:white;border:1px solid #dce9dc;padding:clamp(24px,4vw,38px);border-radius:24px;box-shadow:0 14px 36px #355d4b10}
+.result{background:#fff2cf;color:#53695b;border-radius:12px}
+.resource-search{border:1px solid #cfdfd1;border-radius:12px;background:#fffefa}
+input,textarea,select{border:1px solid #cfdfd1;border-radius:12px;background:#fffefa}
+.footer{background:#eaf5ec;color:#355448;padding:48px max(5vw,20px) 22px;border-top:1px solid #d8e9da}
+.footer-inner{max-width:1160px}
+.footer .brand{color:#35443b}
+.footer a{color:#426b58}
+.footer h3{font-size:20px;color:#355448}
+.footer small,.footer-bottom{color:#718579}
+.footer-bottom{border-top:1px solid #cfe2d3;margin-top:30px;padding-top:16px}
+.top{background:#4d9278}
+@media(max-width:900px){.nav{padding:14px 20px}.navlinks{background:#fffdf6;box-shadow:0 15px 25px #355d4b18}.navlinks a{padding:11px}.hero{min-height:570px;padding:75px 0}.hero:before{right:-250px}.two{grid-template-columns:1fr;gap:25px}.footer-inner{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hero h1{font-size:58px}.wrap{width:calc(100% - 36px)}section{padding:68px 0}.card{padding:23px}}
+@media(max-width:560px){.footer-inner{grid-template-columns:1fr}.hero{padding:75px 0}.hero:before{right:-250px}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header><nav class="nav" aria-label="Navigation principale"><a class="brand" href="#accueil">HARMONIE</a><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navlinks">Menu ☰</button><div class="navlinks" id="navlinks">
+<header><nav class="nav" aria-label="Navigation principale"><a class="brand" href="#accueil"><span class="brand-mark">☼</span><span><b>HARMONIE</b><small>L’Art de vivre en harmonie</small></span></a><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navlinks">Menu ☰</button><div class="navlinks" id="navlinks">
 <a href="#apropos">À propos</a><a href="#programmes">Programmes</a><a href="#domaines">Domaines</a><a href="#accompagnements">Accompagnements</a><a href="#ressources">Ressources</a><a href="#bibliotheque">Bibliothèque</a><a href="#evenements">Événements</a><a href="#academy">Academy</a><a href="#contact">Contact</a>
 </div></nav></header>
 <main id="contenu">
-<section class="hero" id="accueil"><div class="eyebrow">HARMONIE · L'art de vivre en harmonie</div><h1>Habiter sa vie en conscience.</h1><p class="question">« L’être humain est-il réellement maître de lui-même ? »</p><p>Un espace de réflexion, d'exploration et de pratiques pour mieux se connaître, comprendre ses fonctionnements et avancer vers une vie plus consciente, équilibrée et harmonieuse.</p><div class="actions"><a class="btn" href="#apropos">Explorer HARMONIE</a><a class="btn secondary" href="#accompagnements">Découvrir les accompagnements</a></div></section>
+<section class="hero" id="accueil"><div class="wrap hero-inner"><div class="eyebrow">Un espace de découverte et d’épanouissement · Madagascar</div><h1>L’art de vivre<br><em>en harmonie.</em></h1><p>Prendre le temps de se connaître, cultiver la paix intérieure, développer ses capacités et faire grandir des relations plus conscientes. Un chemin qui se construit pas à pas, avec curiosité et bienveillance.</p><div class="actions"><a class="btn" href="#programmes">Découvrir nos programmes</a><a class="btn secondary" href="#apropos">Entrer dans notre univers</a></div></div></section>
+<section class="question-band"><div class="wrap"><div class="eyebrow">La question qui ouvre le chemin</div><blockquote>« L’être humain est-il réellement maître de lui-même ? »</blockquote><p>Explorer nos automatismes, nos émotions, nos croyances et notre liberté de choisir : c’est le point de départ de notre démarche.</p></div></section>
 
 <section id="apropos"><div class="wrap two"><div><div class="eyebrow">Notre démarche</div><h2>Un chemin, pas une recette.</h2><p class="intro">HARMONIE est un espace de connaissance de soi et de développement intégral. Nous réunissons réflexion, apprentissage et expériences pratiques pour éclairer les différentes dimensions de l'existence.</p><p>Il ne s'agit pas de promettre une vie parfaite ni de penser à la place de chacun. Il s'agit d'apprendre à observer, discerner, choisir et agir avec davantage de lucidité.</p><div class="pillrow"><span class="tag">Conscience</span><span class="tag">Autonomie</span><span class="tag">Équilibre</span><span class="tag">Relations</span><span class="tag">Sens</span></div></div><div class="panel"><h3>Notre conviction</h3><p>La transformation durable commence par une observation honnête de soi. Comprendre ses habitudes, accueillir ses émotions, clarifier ses valeurs et poser des actes cohérents : voilà un chemin possible vers plus de liberté intérieure.</p><p><em>Avancer à son rythme, sans dépendance ni promesse miraculeuse.</em></p></div></div></section>
 
