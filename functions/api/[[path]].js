@@ -55,7 +55,8 @@ async function download(url,env){
  if(!env.LEAD_MAGNET_FILES)return new Response("Le stockage du livre blanc n'est pas encore configuré.",{status:503});
  const object=await env.LEAD_MAGNET_FILES.get("livre-blanc-harmonie.pdf");
  if(!object)return new Response("Le livre blanc est en cours de préparation.",{status:503});
- await env.HARMONIE_DB.prepare("UPDATE lead_contacts SET download_count=download_count+1,updated_at=datetime('now') WHERE id=?").bind(row.id).run();
+ const consumed=await env.HARMONIE_DB.prepare("UPDATE lead_contacts SET download_token_hash=NULL,download_expires_at=NULL,download_count=download_count+1,updated_at=datetime('now') WHERE id=? AND download_token_hash=? AND download_expires_at>=?").bind(row.id,h,Math.floor(Date.now()/1000)).run();
+ if(!consumed.meta||consumed.meta.changes!==1)return new Response("Ce lien a déjà été utilisé ou n'est plus valide.",{status:410,headers:{"cache-control":"no-store","content-type":"text/plain; charset=utf-8"}});
  const headers=new Headers({"content-type":"application/pdf","content-disposition":'attachment; filename="livre-blanc-harmonie.pdf"',"cache-control":"private, no-store","x-content-type-options":"nosniff"});
  object.writeHttpMetadata(headers);headers.set("content-type","application/pdf");headers.set("content-disposition",'attachment; filename="livre-blanc-harmonie.pdf"');headers.set("cache-control","private, no-store");
  return new Response(object.body,{headers});
