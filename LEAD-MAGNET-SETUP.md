@@ -15,6 +15,8 @@ Le site reste une vitrine. Aucun panier, paiement, commande en ligne, newsletter
    - R2 binding : `LEAD_MAGNET_FILES` → bucket `harmonie-private-files`.
 4. Ajouter les variables/secrets Pages :
    - `PUBLIC_SITE_URL` = `https://harmonie.pages.dev`
+   - `LEAD_MAGNET_ENABLED` = `false` pendant la préparation ; passer à `true` uniquement après dépôt du PDF et test complet.
+   - `RATE_LIMIT_SALT` = chaîne aléatoire propre au site.
    - `GOOGLE_SCRIPT_URL` = URL de déploiement Web App Apps Script.
    - `GOOGLE_SCRIPT_SECRET` = secret aléatoire long, identique dans Apps Script.
    - `ADMIN_API_TOKEN` = autre secret aléatoire long pour l'API privée d'administration.
@@ -24,7 +26,7 @@ Le site reste une vitrine. Aucun panier, paiement, commande en ligne, newsletter
 1. Créer un projet Apps Script et copier `google-apps-script/Code.gs`.
 2. Dans Project Settings > Script Properties, créer `HARMONIE_SHARED_SECRET` avec la même valeur que `GOOGLE_SCRIPT_SECRET`.
 3. Déployer > New deployment > Web app. Execute as: Me. Who has access: Anyone. Copier l'URL /exec dans `GOOGLE_SCRIPT_URL`.
-4. Le script envoie uniquement : (a) e-mail de confirmation, (b) e-mail de livraison après confirmation. Aucun envoi groupé.
+4. Le script envoie uniquement : (a) e-mail de confirmation, (b) e-mail de livraison après confirmation. Aucun envoi groupé. Le formulaire public reste désactivé et l’API refuse les inscriptions tant que `LEAD_MAGNET_ENABLED` n’est pas égal à `true`.
 
 ## Test obligatoire avant ouverture
 - Demander le livre blanc avec une adresse de test.
@@ -35,4 +37,4 @@ Le site reste une vitrine. Aucun panier, paiement, commande en ligne, newsletter
 - Ne pas annoncer le formulaire comme opérationnel tant que les bindings, secrets et PDF ne sont pas configurés.
 
 ## Administration
-L'API privée `GET /api/admin/contacts` exige `Authorization: Bearer <ADMIN_API_TOKEN>` et retourne au plus 500 contacts avec statistiques. Ne jamais exposer le token dans le navigateur ou dans le dépôt. L'interface d'administration visuelle peut être ajoutée ultérieurement derrière une authentification dédiée ; ne pas mettre le token dans un fichier HTML public.
+La page `https://harmonie.pages.dev/admin.html` fournit une interface de consultation des contacts. Elle demande le secret `ADMIN_API_TOKEN` à chaque session et ne le conserve pas dans le navigateur. L’API `GET /api/admin/contacts` retourne au plus 500 contacts et des statistiques. Ne jamais publier ce secret dans le dépôt, dans une page HTML ou dans une capture d’écran. Pour un niveau de sécurité renforcé, protéger aussi `/admin.html` par Cloudflare Access.
