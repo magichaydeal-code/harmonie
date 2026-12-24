@@ -5,7 +5,8 @@ Le site reste une vitrine. Aucun panier, paiement, commande en ligne, newsletter
 - `migrations/0001_lead_contacts.sql` : table D1 et index.
 - `functions/api/[[path]].js` : API Pages (double opt-in, téléchargement privé via R2, lecture des contacts côté admin).
 - `google-apps-script/Code.gs` : envoi des deux e-mails transactionnels par Gmail.
-- `bibliotheque.html` : formulaire public prénom + e-mail + consentement.
+- `bibliotheque.html` : formulaire public prénom + e-mail + consentement (actuellement fermé).
+- `confidentialite.html` : politique de confidentialité du formulaire.
 
 ## Configuration Cloudflare
 1. Dans Cloudflare D1, créer une base nommée `harmonie-db`, puis exécuter le SQL de `migrations/0001_lead_contacts.sql`.
@@ -21,6 +22,7 @@ Le site reste une vitrine. Aucun panier, paiement, commande en ligne, newsletter
    - `GOOGLE_SCRIPT_SECRET` = secret aléatoire long, identique dans Apps Script.
    - `ADMIN_API_TOKEN` = autre secret aléatoire long pour l'API privée d'administration.
 5. Dans le bucket R2, téléverser le PDF final sous la clé exacte `livre-blanc-harmonie.pdf`.
+6. Après tests concluants, retirer les attributs `disabled` des champs et du bouton dans `bibliotheque.html`, remplacer le texte « en cours de préparation », puis régler `LEAD_MAGNET_ENABLED` à `true`. Ne pas ouvrir avant ces vérifications.
 
 ## Configuration Google Apps Script
 1. Créer un projet Apps Script et copier `google-apps-script/Code.gs`.
@@ -28,7 +30,10 @@ Le site reste une vitrine. Aucun panier, paiement, commande en ligne, newsletter
 3. Déployer > New deployment > Web app. Execute as: Me. Who has access: Anyone. Copier l'URL /exec dans `GOOGLE_SCRIPT_URL`.
 4. Le script envoie uniquement : (a) e-mail de confirmation, (b) e-mail de livraison après confirmation. Aucun envoi groupé. Le formulaire public reste désactivé et l’API refuse les inscriptions tant que `LEAD_MAGNET_ENABLED` n’est pas égal à `true`.
 
-## Test obligatoire avant ouverture
+## Confidentialité et test obligatoire avant ouverture
+La page `/confidentialite.html` explique l'usage des données. Le consentement du formulaire concerne uniquement la confirmation de l'adresse et la remise du document, pas une newsletter. Les clés anti-abus sont hachées et les entrées de limitation sont nettoyées au-delà de 24 heures.
+
+
 - Demander le livre blanc avec une adresse de test.
 - Vérifier le premier e-mail et le lien (expiration 24 h).
 - Cliquer une seule fois et vérifier le second e-mail.
