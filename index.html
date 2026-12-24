@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#e6f5ec">
+<meta name="theme-color" content="#fffdf6">
 <meta name="description" content="HARMONIE — L'Art de vivre en harmonie. Un espace de connaissance de soi, de méditation, de maîtrise de soi, de relations, de radiesthésie et d'équilibre de vie.">
 <meta property="og:title" content="HARMONIE — L'Art de vivre en harmonie">
 <meta property="og:description" content="L'être humain est-il réellement maître de lui-même ? Explorez les chemins de la connaissance de soi et de l'harmonie.">
@@ -17,6 +17,46 @@ header{position:sticky;top:0;z-index:20;background:#fffdf7f2;color:var(--ink);bo
 @media(max-width:900px){.menu{display:block}.navlinks{display:none;position:absolute;left:0;right:0;top:100%;padding:18px 24px;background:#fffdf7;border-top:1px solid var(--line);box-shadow:0 10px 20px #31564e12;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.two{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){section{padding:55px 0}.wheel-grid{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr}.hero{padding-bottom:95px}.nav{padding:10px 16px}.wrap{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Identité visuelle lumineuse inspirée du prototype HARMONIE */
+:root{
+ --ink:#344b43;--night:#315b4e;--paper:#fffdf6;--ivory:#fffefa;
+ --sand:#f2f7ed;--line:#e5e9dc;--terra:#dc8069;--gold:#efc96f;
+ --muted:#687c72;--shadow:0 16px 42px #456c5514
+}
+body{background:var(--paper);color:var(--ink)}
+header{background:#fffdf6f5;border-bottom-color:#e9e6d8;box-shadow:0 5px 22px #31564e0c}
+.brand{color:#4b9279}
+.navlinks a{color:#526c60}
+.navlinks a:hover,.navlinks a:focus{color:#cf705b}
+.hero{
+ background:
+ radial-gradient(ellipse at 12% 18%,#ffe9ae 0,transparent 34%),
+ radial-gradient(ellipse at 88% 12%,#ccebdc 0,transparent 36%),
+ radial-gradient(ellipse at 72% 95%,#f8d9ce 0,transparent 30%),
+ linear-gradient(132deg,#fff5d9 0%,#e9f6ec 52%,#fff0e9 100%);
+ padding-top:clamp(88px,13vw,158px);padding-bottom:clamp(92px,11vw,132px)
+}
+.hero h1{letter-spacing:-.025em}
+.hero .question{color:#bd7059}
+.btn{background:linear-gradient(135deg,#df876f,#d87560);border-color:#d87560;box-shadow:0 7px 18px #d8756028}
+.btn.secondary{background:#fffefa;color:#39715f;border-color:#9cc7aa;box-shadow:0 5px 15px #426b560d}
+.btn.light{background:#eff7ee;color:#39715f;border-color:#c9dfc8;box-shadow:none}
+.alt{background:linear-gradient(145deg,#f1f8ef 0%,#fff8e9 100%)}
+.card{border-color:#e7e9dc;border-radius:20px;box-shadow:0 12px 32px #426b5610}
+.card:nth-child(4n+1){background:linear-gradient(160deg,#fffefa,#fff8ec)}
+.card:nth-child(4n+2){background:linear-gradient(160deg,#fffefa,#f0f8f1)}
+.card:nth-child(4n+3){background:linear-gradient(160deg,#fffefa,#fff2ed)}
+.card:nth-child(4n){background:linear-gradient(160deg,#fffefa,#f5f1fa)}
+.card h3{color:#477967}
+.card .number,.event-mark{color:#d77c65}
+.panel{background:linear-gradient(140deg,#e2f3e7,#fff0d5 85%);border-color:#dce9d9}
+.tool{border-radius:20px;border-color:#e5e9dc;background:#fffefa}
+.result{background:linear-gradient(120deg,#edf7ed,#fff5df)}
+.footer{background:linear-gradient(120deg,#315b4e,#568a70)}
+.top{background:#dc8069}
+@media(max-width:900px){.navlinks{background:#fffdf6}}
+
 </style>
 </head>
 <body>
